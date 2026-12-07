@@ -64,16 +64,16 @@ export const experiencesData = [
 // Roles before the move into software. Shown as a compact list.
 export const earlierExperienceData = [
   {
+    role: "Co-founder & Operations Lead",
+    company: "BlueBook",
+    summary: "Repair, maintenance and sales of new and used PCs and laptops.",
+    date: "2020 – 2022",
+  },
+  {
     role: "Mechanical Design Engineer",
     company: "WDRVM",
     summary:
       "Designed wind-turbine parts and production drawings in SolidWorks, and assembled and aligned turbines.",
-    date: "2018 – 2020",
-  },
-  {
-    role: "Co-founder & Operations Lead",
-    company: "BlueBook",
-    summary: "Repair, maintenance and sales of new and used PCs and laptops.",
     date: "2018 – 2020",
   },
   {
