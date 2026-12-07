@@ -16,7 +16,7 @@ const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&
 const title = "Jalal Habeeb · Front-end Developer";
 // LinkedIn warns under 100 characters; search results cut off around 160.
 const description =
-  "I'm a front-end developer at Appical in Amsterdam, building web apps with React and TypeScript. See my experience, side projects and how to reach me.";
+  "I'm a front-end developer at Appical in Amsterdam, building web apps with React and TypeScript. See my experience, projects and how to reach me.";
 
 // The page is prerendered, so this is the time of the latest deploy.
 const publishedAt = new Date().toISOString();
