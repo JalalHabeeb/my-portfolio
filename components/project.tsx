@@ -79,9 +79,11 @@ const Project = ({
           <a href={link} target="_blank" className={linkClass}>
             Live site <FiArrowUpRight aria-hidden="true" />
           </a>
-          <a href={repo} target="_blank" className={linkClass}>
-            Code <FiArrowUpRight aria-hidden="true" />
-          </a>
+          {repo && (
+            <a href={repo} target="_blank" className={linkClass}>
+              Code <FiArrowUpRight aria-hidden="true" />
+            </a>
+          )}
         </div>
       </div>
     </motion.article>

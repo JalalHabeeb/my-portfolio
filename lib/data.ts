@@ -1,6 +1,7 @@
 import myPortfolioImg from "@/public/myPortfolio.png";
 import promptopiaImg from "@/public/promptopia.png";
 import iconPhotographyImg from "@/public/iconPhotography.png";
+import stScnImg from "@/public/stScn.png";
 
 export const links = [
   {
@@ -99,6 +100,16 @@ export const projectsData = [
     repo: "https://github.com/JalalHabeeb/my-portfolio",
     tags: ["Next.js", "React", "TypeScript", "Tailwind", "Framer Motion", "Resend"],
     imageUrl: myPortfolioImg,
+    featured: true,
+  },
+  {
+    title: "Stichting SCN",
+    description:
+      "The website of a Syrian Christian community foundation in the Netherlands, in Dutch, English and Arabic (right-to-left). A custom WordPress plugin adds a members area with magic-link sign-in, text-size controls and dark mode.",
+    link: "https://st-scn.nl/",
+    repo: null,
+    tags: ["WordPress", "PHP", "Elementor", "i18n / RTL"],
+    imageUrl: stScnImg,
     featured: true,
   },
   {
