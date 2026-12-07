@@ -46,7 +46,6 @@
     display: grid;
     grid-template-columns: 1fr 62mm;
     height: 296.5mm;
-    overflow: hidden;
   }
 
   /* Main column */
@@ -189,7 +188,7 @@
     padding: 12mm 9mm 10mm 8mm;
   }
 
-  aside section + section { margin-top: 6.5mm; }
+  aside section + section { margin-top: 5mm; }
 
   .contact li {
     list-style: none;
@@ -197,7 +196,7 @@
     flex-direction: column;
   }
 
-  .contact li + li { margin-top: 2mm; }
+  .contact li + li { margin-top: 1.5mm; }
 
   .label {
     font-size: 7pt;
@@ -220,7 +219,7 @@
     color: var(--body);
   }
 
-  .skill-group + .skill-group { margin-top: 2.6mm; }
+  .skill-group + .skill-group { margin-top: 2mm; }
 
   .skill-group p {
     color: var(--ink);
@@ -237,12 +236,17 @@
   .languages li + li { margin-top: 1.2mm; }
   .languages span:last-child { color: var(--muted); }
 
+  .edu li { list-style: none; }
+  .edu li + li { margin-top: 2mm; }
+  .edu strong { display: block; font-weight: 500; color: var(--ink); }
+  .edu span { display: block; font-size: 8pt; color: var(--muted); }
+  .edu span + span { color: var(--body); margin-top: 0.3mm; }
+
   .certs li { list-style: none; color: var(--ink); }
   .certs li + li { margin-top: 1.8mm; }
   .certs span { display: block; color: var(--muted); font-size: 8pt; }
 
   h3 .where { font-weight: 400; color: var(--muted); }
-  .detail { margin-top: 0.6mm; }
 </style>
 </head>
 <body>
@@ -273,6 +277,9 @@
         <p class="org"><strong>Appical</strong> · Amsterdam, NL</p>
         <ul class="points">
           <li>Build and maintain the company’s web applications in a team of developers.</li>
+          <li>Fix accessibility issues across the product to comply with WCAG.</li>
+          <li>Build the company’s UI kit library of shared React components.</li>
+          <li>Migrate legacy Ruby code to React.</li>
         </ul>
         <div class="tags">
           <span>React</span><span>Redux</span><span>TypeScript</span><span>Storybook</span>
@@ -357,28 +364,6 @@
         <p>English–Arabic translation for local and international companies, in fields from e-commerce and engineering to economics and history.</p>
       </div>
     </section>
-
-    <section>
-      <h2>Education</h2>
-
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Full-Stack Web Development</h3>
-          <span class="date">2022 – 2023</span>
-        </div>
-        <p class="org"><strong>Hack Your Future</strong> · Amsterdam, NL</p>
-        <p class="detail">7-month bootcamp: HTML, CSS, JavaScript, Node.js, Express, MySQL and React.</p>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <h3>B.Sc. Aeronautical Mechanical Engineering</h3>
-          <span class="date">2003 – 2009</span>
-        </div>
-        <p class="org"><strong>Aleppo University</strong> · Aleppo, SY</p>
-        <p class="detail">Evaluated in the Netherlands as a university bachelor’s degree (WO).</p>
-      </div>
-    </section>
   </main>
 
   <aside>
@@ -392,14 +377,14 @@
         <li><span class="label">GitHub</span><a href="https://github.com/JalalHabeeb">github.com/JalalHabeeb</a></li>
         <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/jalal-habeeb/">linkedin.com/in/jalal-habeeb</a></li>
       </ul>
-      <p class="note">Permanent work permit for the Netherlands.</p>
+      <p class="note">Permanent work permit for the Netherlands. References available on request.</p>
     </section>
 
     <section>
       <h2>Skills</h2>
       <div class="skill-group">
         <span class="label">Front-end</span>
-        <p>React, Redux, TypeScript, JavaScript, Next.js, Vue, HTML, CSS</p>
+        <p>React, Redux, TypeScript, JavaScript, Next.js, Vue, HTML, CSS, accessibility (WCAG)</p>
       </div>
       <div class="skill-group">
         <span class="label">Styling &amp; UI</span>
@@ -413,6 +398,22 @@
         <span class="label">Tools &amp; ways of working</span>
         <p>Git, WordPress, Agile, Scrum</p>
       </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <ul class="edu">
+        <li>
+          <strong>Full-Stack Web Development</strong>
+          <span>Hack Your Future · Amsterdam · 2022 – 2023</span>
+          <span>7-month bootcamp in JavaScript, Node.js, MySQL and React.</span>
+        </li>
+        <li>
+          <strong>B.Sc. Aeronautical Mechanical Engineering</strong>
+          <span>Aleppo University · 2003 – 2009</span>
+          <span>Evaluated in the Netherlands as a university bachelor’s degree (WO).</span>
+        </li>
+      </ul>
     </section>
 
     <section>
@@ -430,11 +431,6 @@
         <li>Digital Marketing Associate<span>Meta</span></li>
         <li>Social Media Marketing Professional<span>Meta</span></li>
       </ul>
-    </section>
-
-    <section>
-      <h2>References</h2>
-      <p>Available on request.</p>
     </section>
   </aside>
 </div>

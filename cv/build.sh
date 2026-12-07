@@ -22,3 +22,12 @@ fi
 
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer \
   --print-to-pdf="$PWD/../public/CV.pdf" "file://$PWD/cv.html"
+
+# The CV must stay on one A4 page.
+if command -v pdfinfo >/dev/null 2>&1; then
+  pages=$(pdfinfo "$PWD/../public/CV.pdf" | awk '/^Pages:/{print $2}')
+  if [ "$pages" != "1" ]; then
+    echo "Warning: CV.pdf has $pages pages; trim cv/cv.html to fit one page." >&2
+    exit 1
+  fi
+fi
