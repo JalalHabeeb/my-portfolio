@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<!--
+  Source of public/CV.pdf. Edit this file, then run `npm run cv` to
+  regenerate the PDF with headless Chrome. Keep it to one A4 page.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jalal Habeeb – CV</title>
+<style>
+  @font-face {
+    font-family: "Geist";
+    src: url("geist-latin.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+
+  @page { size: A4; margin: 0; }
+
+  :root {
+    --ink: #111827;
+    --body: #374151;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #4f46e5;
+    --panel: #f6f7fb;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 210mm;
+  }
+
+  body {
+    font-family: "Geist", system-ui, sans-serif;
+    font-size: 8.9pt;
+    line-height: 1.45;
+    color: var(--body);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .page {
+    display: grid;
+    grid-template-columns: 1fr 62mm;
+    height: 296.5mm;
+    overflow: hidden;
+  }
+
+  /* Main column */
+  main { padding: 12mm 10mm 10mm 15mm; }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 6mm;
+    padding-bottom: 5mm;
+    margin-bottom: 5mm;
+    border-bottom: 1px solid var(--line);
+  }
+
+  header img {
+    width: 25mm;
+    height: 25mm;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+  }
+
+  h1 {
+    font-size: 25pt;
+    line-height: 1.05;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .role {
+    margin-top: 1.2mm;
+    font-size: 11.5pt;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .summary {
+    margin-top: 2.5mm;
+    font-size: 8.9pt;
+    max-width: 105mm;
+  }
+
+  h2 {
+    font-size: 7.4pt;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2.6mm;
+  }
+
+  section + section { margin-top: 4.8mm; }
+
+  .entry + .entry { margin-top: 3.2mm; }
+
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4mm;
+  }
+
+  h3 {
+    font-size: 10pt;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+
+  .date {
+    flex: none;
+    font-size: 8pt;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .org {
+    font-size: 8.6pt;
+    color: var(--muted);
+    margin-top: 0.3mm;
+  }
+
+  .org strong { font-weight: 500; color: var(--body); }
+
+  ul.points {
+    list-style: none;
+    margin-top: 1.4mm;
+  }
+
+  ul.points li {
+    position: relative;
+    padding-left: 3.6mm;
+  }
+
+  ul.points li + li { margin-top: 0.6mm; }
+
+  ul.points li::before {
+    content: "";
+    position: absolute;
+    left: 0.4mm;
+    top: 0.62em;
+    width: 1.3mm;
+    height: 1.3mm;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.55;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2mm;
+    margin-top: 1.6mm;
+  }
+
+  .tags span {
+    font-size: 7.3pt;
+    font-weight: 500;
+    color: var(--accent);
+    background: #eef0fd;
+    border-radius: 99px;
+    padding: 0.35mm 2mm;
+  }
+
+  /* Compact list for roles before software and for projects */
+  .compact .entry + .entry { margin-top: 2.6mm; }
+  .compact h3 { font-size: 9.3pt; }
+  .compact p { margin-top: 0.4mm; }
+
+  .project-link {
+    font-size: 8pt;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  /* Sidebar */
+  aside {
+    background: var(--panel);
+    padding: 12mm 9mm 10mm 8mm;
+  }
+
+  aside section + section { margin-top: 6.5mm; }
+
+  .contact li {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contact li + li { margin-top: 2mm; }
+
+  .label {
+    font-size: 7pt;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .contact a, .contact span.value {
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 8.6pt;
+    word-break: break-word;
+  }
+
+  .note {
+    margin-top: 2.6mm;
+    font-size: 8pt;
+    color: var(--body);
+  }
+
+  .skill-group + .skill-group { margin-top: 2.6mm; }
+
+  .skill-group p {
+    color: var(--ink);
+    font-size: 8.6pt;
+  }
+
+  .languages li {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink);
+  }
+
+  .languages li + li { margin-top: 1.2mm; }
+  .languages span:last-child { color: var(--muted); }
+
+  .certs li { list-style: none; color: var(--ink); }
+  .certs li + li { margin-top: 1.8mm; }
+  .certs span { display: block; color: var(--muted); font-size: 8pt; }
+
+  h3 .where { font-weight: 400; color: var(--muted); }
+  .detail { margin-top: 0.6mm; }
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <header>
+      <img src="photo.jpg" alt="">
+      <div>
+        <h1>Jalal Habeeb</h1>
+        <p class="role">Front-end Developer</p>
+        <p class="summary">
+          Front-end developer at Appical in Amsterdam, building web apps with
+          React and TypeScript. I moved into software from aeronautical
+          mechanical engineering, and I love the problem-solving side of
+          building interfaces.
+        </p>
+      </div>
+    </header>
+
+    <section>
+      <h2>Experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Front-end Developer</h3>
+          <span class="date">2024 – now</span>
+        </div>
+        <p class="org"><strong>Appical</strong> · Amsterdam, NL</p>
+        <ul class="points">
+          <li>Build and maintain the company’s web applications in a team of developers.</li>
+        </ul>
+        <div class="tags">
+          <span>React</span><span>Redux</span><span>TypeScript</span><span>Storybook</span>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Front-end Web Developer</h3>
+          <span class="date">2009 – 2010</span>
+        </div>
+        <p class="org"><strong>Stirring Interactive</strong> · Homs, SY</p>
+        <ul class="points">
+          <li>Built website interfaces with HTML and CSS for local and international clients.</li>
+          <li>Worked closely with clients to adjust designs on request, and kept an open line with the other development teams.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="compact">
+      <h2>Selected projects</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Stichting SCN</h3>
+          <a class="project-link" href="https://st-scn.nl/">st-scn.nl</a>
+        </div>
+        <p>
+          Website of a Syrian Christian community foundation in the Netherlands,
+          in Dutch, English and Arabic (right-to-left). A custom WordPress plugin
+          adds a members area with magic-link sign-in, text-size controls and dark mode.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Portfolio</h3>
+          <a class="project-link" href="https://jalalhabeeb.vercel.app/">jalalhabeeb.vercel.app</a>
+        </div>
+        <p>
+          Next.js and React site with a server-action contact form, dark mode
+          without a flash on load and an accessible, responsive layout.
+        </p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Promptopia</h3>
+          <a class="project-link" href="https://github.com/JalalHabeeb/promptopia">github.com/JalalHabeeb/promptopia</a>
+        </div>
+        <p>
+          AI prompt-sharing app for discovering, creating and sharing prompts,
+          with NextAuth sign-in and a MongoDB backend.
+        </p>
+      </div>
+    </section>
+
+    <section class="compact">
+      <h2>Before software</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Co-founder &amp; Operations Lead <span class="where">· BlueBook</span></h3>
+          <span class="date">2020 – 2022</span>
+        </div>
+        <p>Repair, maintenance and sales of new and used PCs and laptops, at hardware and software level.</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Mechanical Design Engineer <span class="where">· WDRVM</span></h3>
+          <span class="date">2018 – 2020</span>
+        </div>
+        <p>Designed wind-turbine parts and production drawings in SolidWorks; assembled turbines and aligned shafts and flanges with laser alignment tools.</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Translator &amp; Proofreader <span class="where">· Self-employed</span></h3>
+          <span class="date">2010 – 2018</span>
+        </div>
+        <p>English–Arabic translation for local and international companies, in fields from e-commerce and engineering to economics and history.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>Full-Stack Web Development</h3>
+          <span class="date">2022 – 2023</span>
+        </div>
+        <p class="org"><strong>Hack Your Future</strong> · Amsterdam, NL</p>
+        <p class="detail">7-month bootcamp: HTML, CSS, JavaScript, Node.js, Express, MySQL and React.</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <h3>B.Sc. Aeronautical Mechanical Engineering</h3>
+          <span class="date">2003 – 2009</span>
+        </div>
+        <p class="org"><strong>Aleppo University</strong> · Aleppo, SY</p>
+        <p class="detail">Evaluated in the Netherlands as a university bachelor’s degree (WO).</p>
+      </div>
+    </section>
+  </main>
+
+  <aside>
+    <section>
+      <h2>Contact</h2>
+      <ul class="contact">
+        <li><span class="label">Email</span><a href="mailto:jalalhabeeb@gmail.com">jalalhabeeb@gmail.com</a></li>
+        <li><span class="label">Phone</span><a href="tel:+31687774474">+31 6 8777 4474</a></li>
+        <li><span class="label">Location</span><span class="value">The Hague, NL</span></li>
+        <li><span class="label">Portfolio</span><a href="https://jalalhabeeb.vercel.app/">jalalhabeeb.vercel.app</a></li>
+        <li><span class="label">GitHub</span><a href="https://github.com/JalalHabeeb">github.com/JalalHabeeb</a></li>
+        <li><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/jalal-habeeb/">linkedin.com/in/jalal-habeeb</a></li>
+      </ul>
+      <p class="note">Permanent work permit for the Netherlands.</p>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="skill-group">
+        <span class="label">Front-end</span>
+        <p>React, Redux, TypeScript, JavaScript, Next.js, Vue, HTML, CSS</p>
+      </div>
+      <div class="skill-group">
+        <span class="label">Styling &amp; UI</span>
+        <p>Tailwind, Bootstrap, Framer Motion, Storybook</p>
+      </div>
+      <div class="skill-group">
+        <span class="label">Back-end &amp; data</span>
+        <p>Node.js, Express, MongoDB, MySQL</p>
+      </div>
+      <div class="skill-group">
+        <span class="label">Tools &amp; ways of working</span>
+        <p>Git, WordPress, Agile, Scrum</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <ul class="languages">
+        <li><span>Arabic</span><span>Native</span></li>
+        <li><span>English</span><span>Proficient</span></li>
+        <li><span>Dutch</span><span>Intermediate (B1)</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul class="certs">
+        <li>Digital Marketing Associate<span>Meta</span></li>
+        <li>Social Media Marketing Professional<span>Meta</span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>References</h2>
+      <p>Available on request.</p>
+    </section>
+  </aside>
+</div>
+</body>
+</html>
