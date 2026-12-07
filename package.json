@@ -9,7 +9,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "cv": "sh cv/build.sh"
   },
   "dependencies": {
     "@react-email/components": "^1.0.12",
