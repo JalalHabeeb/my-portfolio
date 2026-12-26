@@ -7,3 +7,11 @@
   outline: 2px solid theme("colors.accent.500");
   outline-offset: 2px;
 }
+
+/* The theme switch draws its own ink spread (lib/ink-transition.ts), so turn
+   off the default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
