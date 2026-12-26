@@ -9,12 +9,12 @@ const Logo = ({ className }: { className?: string }) => {
         <path
           d="M 176 120 L 346 120 L 346 300 A 90 90 0 0 1 166 300"
           fill="none"
-          stroke="#F7EFE3"
+          stroke="#FAFBFC"
           strokeWidth="56"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="256" cy="296" r="31" fill="#F5A524" />
+        <circle cx="256" cy="296" r="31" fill="#FF5F1F" />
       </g>
     </svg>
   );

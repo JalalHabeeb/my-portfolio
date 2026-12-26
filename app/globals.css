@@ -2,9 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Blue and grey carry the page; neon orange (tailwind.config.ts) is the accent. */
+:root {
+  --page: 232 235 240;
+  --surface: 250 251 252;
+  --ink: 27 34 45;
+  --muted: 78 88 103;
+  --accent: 23 70 162;
+  --on-accent: 250 251 252;
+  /* Glowing text: neon, but deep enough to read on a light bar. */
+  --glow: 208 60 0;
+}
+.dark {
+  --page: 21 25 32;
+  --surface: 33 39 49;
+  --ink: 236 239 243;
+  --muted: 166 175 188;
+  --accent: 122 163 255;
+  --on-accent: 21 25 32;
+  --glow: 255 95 31;
+}
+/* A solid blue block, the same in both themes. */
+.blue-panel {
+  --page: 23 70 162;
+  --surface: 18 57 135;
+  --ink: 250 251 252;
+  --muted: 208 219 243;
+  --accent: 250 251 252;
+  --on-accent: 23 70 162;
+}
+
+/* The hero mark draws itself, then the dot drops into the hook. */
+@media (prefers-reduced-motion: no-preference) {
+  .mark-line {
+    stroke-dasharray: 1;
+    animation: mark-draw 1.1s 0.2s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+  }
+  .mark-dot {
+    animation: mark-drop 0.6s 1.15s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  }
+}
+@keyframes mark-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes mark-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-100px);
+  }
+}
+
 /* Visible keyboard focus in the accent colour. */
 :focus-visible {
-  outline: 2px solid theme("colors.accent.500");
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 2px;
 }
 

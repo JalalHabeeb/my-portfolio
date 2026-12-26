@@ -10,7 +10,7 @@ const ThemeSwitch = () => {
   return (
     <button
       type="button"
-      className="flex h-9 w-9 items-center justify-center rounded-full text-gray-600 transition hover:bg-black/5 hover:text-gray-950 dark:text-white/60 dark:hover:bg-white/10 dark:hover:text-white"
+      className="flex h-9 w-9 items-center justify-center rounded-full text-muted transition hover:text-glow hover:drop-shadow-glow"
       onClick={(event) => toggleTheme(event.currentTarget)}
       aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
     >

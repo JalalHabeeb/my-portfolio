@@ -19,26 +19,28 @@ const Contact = () => {
     <motion.section
       ref={ref}
       id="contact"
-      className="mb-20 sm:mb-28 w-[min(100%,38rem)]"
+      className="blue-panel scroll-mt-28 rounded-[2rem] bg-page px-6 py-12 text-ink sm:rounded-[3rem] sm:px-14 sm:py-16 md:grid md:grid-cols-2 md:gap-x-12"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
       viewport={{ once: true }}
     >
-      <SectionHeading>Contact Me</SectionHeading>
-      <p className="-mt-4 text-center text-gray-600 dark:text-white/60">
-        Please contact me directly at{" "}
-        <a
-          className="font-medium text-accent-600 underline underline-offset-4 hover:text-accent-700 dark:text-accent-300 dark:hover:text-accent-200"
-          href="mailto:jalalhabeeb@gmail.com"
-        >
-          jalalhabeeb@gmail.com
-        </a>{" "}
-        or through this form
-      </p>
+      <div>
+        <SectionHeading>Contact Me</SectionHeading>
+        <p className="text-lg leading-relaxed text-muted">
+          Please contact me directly at{" "}
+          <a
+            className="font-medium text-ink underline decoration-neon decoration-2 hover:decoration-4 underline-offset-4"
+            href="mailto:jalalhabeeb@gmail.com"
+          >
+            jalalhabeeb@gmail.com
+          </a>{" "}
+          or through this form
+        </p>
+      </div>
 
       <form
-        className="mt-10 flex flex-col items-center"
+        className="mt-10 flex flex-col items-start md:mt-0"
         action={async (formData) => {
           const { error } = await sendEmail(formData);
           if (error) {
@@ -58,12 +60,12 @@ const Contact = () => {
           required
           maxLength={500}
           aria-label="Your email"
-          className="h-14 px-4 w-full rounded-xl border border-black/10 bg-white/70 text-gray-950 placeholder:text-gray-400 backdrop-blur transition focus:border-accent-500 focus:outline-none focus:ring-4 focus:ring-accent-500/15 dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-white/40 dark:focus:border-accent-400"
+          className="h-14 px-4 w-full rounded-xl border-2 border-ink/25 bg-surface text-ink placeholder:text-muted transition focus:border-accent focus:outline-none"
           placeholder="Your email"
         />
         <textarea
           aria-label="Your message"
-          className="my-3 h-52 p-4 w-full rounded-xl border border-black/10 bg-white/70 text-gray-950 placeholder:text-gray-400 backdrop-blur transition focus:border-accent-500 focus:outline-none focus:ring-4 focus:ring-accent-500/15 dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-white/40 dark:focus:border-accent-400"
+          className="my-3 h-52 p-4 w-full rounded-xl border-2 border-ink/25 bg-surface text-ink placeholder:text-muted transition focus:border-accent focus:outline-none"
           placeholder="Your message"
           required
           maxLength={5000}

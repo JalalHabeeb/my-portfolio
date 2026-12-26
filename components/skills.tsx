@@ -28,15 +28,15 @@ const Skills = () => {
   return (
     <section
       ref={ref}
-      className="mb-28 max-w-[53rem] scroll-mt-28 text-center sm:mb-40"
+      className="md:grid md:grid-cols-[17rem_1fr] md:gap-10 scroll-mt-28"
       id="skills"
     >
       <SectionHeading>My Skills</SectionHeading>
-      <ul className="flex flex-wrap justify-center gap-2 text-gray-800 dark:text-white/80">
+      <ul className="flex flex-wrap content-start gap-2.5">
         {skillsData.map((skill, index) => (
           <motion.li
             key={index}
-            className="rounded-full border border-black/10 bg-white/70 px-4 py-2 font-medium backdrop-blur dark:border-white/10 dark:bg-white/5"
+            className="rounded-full bg-surface px-5 py-2.5 font-medium"
             variants={fadeInAnimationVariants}
             initial="initial"
             whileInView="animate"

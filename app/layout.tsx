@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Quicksand } from "next/font/google";
 import Header from "@/components/header";
 import ActiveSectionContextProvider from "@/context/active-section";
 import { Toaster } from "react-hot-toast";
@@ -9,6 +9,12 @@ import MotionProvider from "@/components/motion-provider";
 import ThemeContextProvider from "@/context/theme-context";
 
 const geist = Geist({ subsets: ["latin"] });
+// Rounded, even strokes like the lettering in the logo.
+const quicksand = Quicksand({
+  subsets: ["latin"],
+  weight: "700",
+  variable: "--font-display",
+});
 
 // Runs before first paint so dark-mode visitors don't see a light flash.
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}`;
@@ -52,22 +58,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="motion-safe:scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className="motion-safe:scroll-smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body
-        className={`${geist.className} relative bg-gray-50 pt-28 text-gray-950 antialiased dark:bg-gray-950 dark:text-gray-50 sm:pt-36`}
+        className={`${geist.className} ${quicksand.variable} relative bg-page pt-28 text-ink antialiased sm:pt-36`}
       >
-        {/* Soft accent glow and a faint dot grid behind the hero. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[48rem] bg-[radial-gradient(60rem_32rem_at_50%_-8rem,rgba(99,102,241,0.16),transparent)] dark:bg-[radial-gradient(60rem_32rem_at_50%_-8rem,rgba(129,140,248,0.20),transparent)]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[40rem] bg-[radial-gradient(rgba(17,24,39,0.08)_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)] dark:bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)]"
-        />
         <ThemeContextProvider>
           <ActiveSectionContextProvider>
             <MotionProvider>

@@ -10,14 +10,10 @@ const Projects = () => {
   const { ref } = useSectionInView("Projects", 0.3);
 
   return (
-    <section
-      ref={ref}
-      id="projects"
-      className="mb-28 w-full max-w-[56rem] scroll-mt-28"
-    >
+    <section ref={ref} id="projects" className="scroll-mt-28">
       <SectionHeading>Projects</SectionHeading>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         {projectsData.map((project) => (
           <Project key={project.title} {...project} />
         ))}
