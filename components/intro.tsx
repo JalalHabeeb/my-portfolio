@@ -21,31 +21,33 @@ const Intro = () => {
   return (
     <section
       ref={ref}
-      className="flex scroll-mt-[100rem] flex-col gap-6 pt-4 sm:pt-10 md:flex-row-reverse md:items-center md:justify-between md:gap-12"
+      className="flex scroll-mt-[100rem] items-center justify-between gap-12 pt-4 sm:pt-10"
       id="home"
     >
-      <HeroMark className="w-20 shrink-0 sm:w-28 md:w-52 lg:w-64" />
       <motion.div
         className="flex max-w-[42rem] flex-col items-start"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
-        <div className="inline-flex items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-4 sm:gap-3 text-sm text-ink">
-          <Image
-            src="/jalal.jpg"
-            alt="Portrait of Jalal"
-            width={64}
-            height={64}
-            quality={95}
-            priority
-            className="h-8 w-8 rounded-full object-cover"
-          />
-          <span className="relative flex h-2 w-2" aria-hidden="true">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon opacity-75 motion-reduce:animate-none" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-neon" />
-          </span>
-          Currently at Appical · Amsterdam
+        <div className="flex items-center gap-3">
+          <HeroMark className="w-9 shrink-0 md:hidden" />
+          <div className="inline-flex items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-4 sm:gap-3 text-sm text-ink">
+            <Image
+              src="/jalal.jpg"
+              alt="Portrait of Jalal"
+              width={64}
+              height={64}
+              quality={95}
+              priority
+              className="h-8 w-8 rounded-full object-cover"
+            />
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-neon opacity-75 motion-reduce:animate-none" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-neon" />
+            </span>
+            Currently at Appical · Amsterdam
+          </div>
         </div>
 
         <h1 className="mt-6 text-balance sm:mt-8 font-display text-[2.6rem] font-bold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl lg:leading-[1.02]">
@@ -98,6 +100,7 @@ const Intro = () => {
           </div>
         </div>
       </motion.div>
+      <HeroMark className="hidden w-52 shrink-0 md:block lg:w-64" />
     </section>
   );
 };
