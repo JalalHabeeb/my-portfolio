@@ -8,6 +8,7 @@ import { HiOutlineMenuAlt3, HiX } from "react-icons/hi";
 import { links } from "@/lib/data";
 import { useActiveSectionContext } from "@/context/active-section";
 import type { SectionName } from "@/lib/types";
+import Logo from "./logo";
 import ThemeSwitch from "./theme-switch";
 
 const Header = () => {
@@ -41,10 +42,11 @@ const Header = () => {
       >
         <Link
           href="#home"
-          className="font-semibold tracking-tight sm:hidden"
+          className="flex items-center gap-2.5 font-semibold tracking-tight sm:shrink-0 sm:rounded-full"
           onClick={() => goTo("Home")}
         >
-          Jalal Habeeb
+          <Logo className="h-9 w-9" />
+          <span className="sm:sr-only">Jalal Habeeb</span>
         </Link>
 
         <nav aria-label="Main" className="hidden sm:block">
