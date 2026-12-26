@@ -7,7 +7,7 @@ import Skills from "@/components/skills";
 
 export default function Home() {
   return (
-    <main className="mx-auto flex max-w-[68rem] flex-col gap-28 px-4 sm:gap-40 sm:px-8">
+    <main className="mx-auto flex max-w-[68rem] flex-col gap-20 px-4 sm:gap-40 sm:px-8">
       <Intro />
       <About />
       <Experience />

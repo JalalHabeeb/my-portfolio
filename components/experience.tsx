@@ -15,7 +15,7 @@ const Experience = () => {
     <section
       ref={ref}
       id="experience"
-      className="md:grid md:grid-cols-[17rem_1fr] md:gap-10 scroll-mt-28"
+      className="md:grid md:grid-cols-[17rem_1fr] md:gap-10 scroll-mt-20 sm:scroll-mt-28"
     >
       <SectionHeading>My Experience</SectionHeading>
 
@@ -24,10 +24,10 @@ const Experience = () => {
           {experiencesData.map((item, index) => (
             <motion.li
               key={`${item.company}-${item.date}`}
-              className="relative pb-10 pl-8 last:pb-0"
+              className="relative pb-10 pl-6 sm:pl-8 last:pb-0"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
             >
               <span
@@ -40,8 +40,9 @@ const Experience = () => {
               <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                 <h3 className="text-lg font-semibold">
                   {item.role}{" "}
-                  <span className="font-normal text-muted">
-                    · {item.company}
+                  <span className="block font-normal text-muted sm:inline">
+                    <span className="hidden sm:inline">· </span>
+                    {item.company}
                   </span>
                 </h3>
                 <p className="shrink-0 text-sm tabular-nums text-muted">
@@ -69,9 +70,9 @@ const Experience = () => {
           ))}
         </ol>
 
-        <div className="mt-14">
+        <div className="mt-10 sm:mt-14">
           <h3 className="font-display text-xl font-bold">Before tech</h3>
-          <ul className="mt-4 divide-y divide-ink/10 rounded-[1.75rem] bg-surface px-2 py-1">
+          <ul className="mt-4 divide-y divide-ink/10 rounded-[1.75rem] bg-surface py-1 sm:px-2">
             {earlierExperienceData.map((item) => (
               <li
                 key={`${item.company}-${item.date}`}
@@ -80,8 +81,9 @@ const Experience = () => {
                 <div>
                   <p className="font-medium">
                     {item.role}{" "}
-                    <span className="font-normal text-muted">
-                      · {item.company}
+                    <span className="block font-normal text-muted sm:inline">
+                      <span className="hidden sm:inline">· </span>
+                      {item.company}
                     </span>
                   </p>
                   <p className="mt-0.5 text-sm text-muted">{item.summary}</p>

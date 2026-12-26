@@ -40,6 +40,8 @@ const config: Config = {
   },
   plugins: [],
   darkMode: "class",
+  // Touch screens keep :hover after a tap, which would leave the glow on.
+  future: { hoverOnlyWhenSupported: true },
 };
 
 export default config;

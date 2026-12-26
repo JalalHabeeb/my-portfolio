@@ -19,7 +19,7 @@ const Contact = () => {
     <motion.section
       ref={ref}
       id="contact"
-      className="blue-panel scroll-mt-28 rounded-[2rem] bg-page px-6 py-12 text-ink sm:rounded-[3rem] sm:px-14 sm:py-16 md:grid md:grid-cols-2 md:gap-x-12"
+      className="blue-panel scroll-mt-20 sm:scroll-mt-28 rounded-[2rem] bg-page px-5 py-9 text-ink sm:rounded-[3rem] sm:px-14 sm:py-16 md:grid md:grid-cols-2 md:gap-x-12"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
@@ -27,7 +27,7 @@ const Contact = () => {
     >
       <div>
         <SectionHeading>Contact Me</SectionHeading>
-        <p className="text-lg leading-relaxed text-muted">
+        <p className="leading-relaxed sm:text-lg text-muted">
           Please contact me directly at{" "}
           <a
             className="font-medium text-ink underline decoration-neon decoration-2 hover:decoration-4 underline-offset-4"
@@ -40,7 +40,7 @@ const Contact = () => {
       </div>
 
       <form
-        className="mt-10 flex flex-col items-start md:mt-0"
+        className="mt-7 flex flex-col items-start md:mt-0"
         action={async (formData) => {
           const { error } = await sendEmail(formData);
           if (error) {
@@ -65,7 +65,7 @@ const Contact = () => {
         />
         <textarea
           aria-label="Your message"
-          className="my-3 h-52 p-4 w-full rounded-xl border-2 border-ink/25 bg-surface text-ink placeholder:text-muted transition focus:border-accent focus:outline-none"
+          className="my-3 h-40 sm:h-52 p-4 w-full rounded-xl border-2 border-ink/25 bg-surface text-ink placeholder:text-muted transition focus:border-accent focus:outline-none"
           placeholder="Your message"
           required
           maxLength={5000}

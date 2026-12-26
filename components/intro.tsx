@@ -21,16 +21,17 @@ const Intro = () => {
   return (
     <section
       ref={ref}
-      className="flex scroll-mt-[100rem] items-center justify-between gap-12 sm:pt-10"
+      className="flex scroll-mt-[100rem] flex-col gap-6 pt-4 sm:pt-10 md:flex-row-reverse md:items-center md:justify-between md:gap-12"
       id="home"
     >
+      <HeroMark className="w-20 shrink-0 sm:w-28 md:w-52 lg:w-64" />
       <motion.div
         className="flex max-w-[42rem] flex-col items-start"
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
       >
-        <div className="inline-flex items-center gap-3 rounded-full bg-surface py-1 pl-1 pr-4 text-sm text-ink">
+        <div className="inline-flex items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-4 sm:gap-3 text-sm text-ink">
           <Image
             src="/jalal.jpg"
             alt="Portrait of Jalal"
@@ -47,20 +48,20 @@ const Intro = () => {
           Currently at Appical · Amsterdam
         </div>
 
-        <h1 className="mt-8 text-balance font-display text-[2.6rem] font-bold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl lg:leading-[1.02]">
+        <h1 className="mt-6 text-balance sm:mt-8 font-display text-[2.6rem] font-bold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl lg:leading-[1.02]">
           Hi, I&apos;m Jalal. I build web apps with{" "}
           <span className="text-accent">React &amp; TypeScript</span>.
         </h1>
 
-        <p className="mt-6 max-w-[36rem] text-pretty text-lg leading-relaxed text-muted">
+        <p className="mt-5 max-w-[36rem] text-pretty sm:mt-6 sm:text-lg leading-relaxed text-muted">
           Front-end developer who moved into software from aeronautical
           engineering. I love the problem-solving side of building interfaces.
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center gap-3">
+        <div className="mt-8 flex w-full flex-wrap items-center gap-3 sm:mt-10">
           <Link
             href="#experience"
-            className="group flex items-center gap-2 rounded-full border-2 border-neon bg-neon px-6 py-2.5 font-medium text-on-neon transition hover:shadow-glow"
+            className="group flex w-full items-center justify-center gap-2 rounded-full border-2 border-neon bg-neon px-6 py-2.5 font-medium text-on-neon transition sm:w-auto hover:shadow-glow"
             onClick={() => {
               setActiveSection("Experience");
               setTimeOfLastClick(Date.now());
@@ -72,7 +73,7 @@ const Intro = () => {
           <a
             href="/CV.pdf"
             download
-            className="group flex items-center gap-2 rounded-full border-2 border-ink/20 px-6 py-2.5 font-medium transition hover:border-neon hover:shadow-glow"
+            className="group flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border-2 border-ink/20 px-4 py-2.5 font-medium transition hover:border-neon sm:flex-none sm:px-6 hover:shadow-glow"
           >
             Download CV
             <HiDownload className="opacity-60 transition group-hover:translate-y-0.5" />
@@ -97,7 +98,6 @@ const Intro = () => {
           </div>
         </div>
       </motion.div>
-      <HeroMark className="hidden w-52 shrink-0 md:block lg:w-64" />
     </section>
   );
 };

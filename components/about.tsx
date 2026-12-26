@@ -9,7 +9,7 @@ const About = () => {
 
   return (
     <motion.section
-      className="md:grid md:grid-cols-[17rem_1fr] md:gap-10 scroll-mt-28"
+      className="md:grid md:grid-cols-[17rem_1fr] md:gap-10 scroll-mt-20 sm:scroll-mt-28"
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.15, duration: 0.5, ease: "easeOut" }}
@@ -17,7 +17,7 @@ const About = () => {
       ref={ref}
     >
       <SectionHeading>About Me</SectionHeading>
-      <div className="max-w-[42rem] text-lg leading-8">
+      <div className="max-w-[42rem] leading-7 sm:text-lg sm:leading-8">
         <p className="mb-5">
           After graduating with a degree in{" "}
           <span className="font-medium">

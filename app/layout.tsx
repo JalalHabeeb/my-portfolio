@@ -67,7 +67,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body
-        className={`${geist.className} ${quicksand.variable} relative bg-page pt-28 text-ink antialiased sm:pt-36`}
+        className={`${geist.className} ${quicksand.variable} relative bg-page pt-20 text-ink antialiased sm:pt-36`}
       >
         <ThemeContextProvider>
           <ActiveSectionContextProvider>

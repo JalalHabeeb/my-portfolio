@@ -77,7 +77,7 @@ const Header = () => {
           <ThemeSwitch />
           <button
             type="button"
-            className="flex h-9 w-9 items-center justify-center rounded-full text-xl text-ink transition hover:text-glow hover:drop-shadow-glow sm:hidden"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-xl text-ink transition hover:text-glow hover:drop-shadow-glow sm:hidden"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"

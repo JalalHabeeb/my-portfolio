@@ -10,7 +10,7 @@ const Projects = () => {
   const { ref } = useSectionInView("Projects", 0.3);
 
   return (
-    <section ref={ref} id="projects" className="scroll-mt-28">
+    <section ref={ref} id="projects" className="scroll-mt-20 sm:scroll-mt-28">
       <SectionHeading>Projects</SectionHeading>
 
       <div className="grid gap-5 sm:grid-cols-2">

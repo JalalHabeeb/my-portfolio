@@ -7,7 +7,7 @@ const SubmitBtn = () => {
   return (
     <button
       type="submit"
-      className="group flex h-12 w-32 items-center justify-center gap-2 rounded-full bg-neon font-medium text-on-neon transition hover:shadow-glow disabled:opacity-60"
+      className="group flex h-12 w-full sm:w-32 items-center justify-center gap-2 rounded-full bg-neon font-medium text-on-neon transition hover:shadow-glow disabled:opacity-60"
       disabled={pending}
     >
       {pending ? (
