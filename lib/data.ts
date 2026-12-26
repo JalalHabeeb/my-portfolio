@@ -97,7 +97,7 @@ export const projectsData = [
     description:
       "This site, built with Next.js 16 and React 19: a server-action contact form that sends through Resend, dark mode without a flash on load, scroll-aware navigation and a responsive, accessible layout.",
     link: "https://jalalhabeeb.vercel.app/",
-    repo: "https://github.com/JalalHabeeb/my-portfolio",
+    repo: null,
     tags: ["Next.js", "React", "TypeScript", "Tailwind", "Framer Motion", "Resend"],
     imageUrl: myPortfolioImg,
     featured: true,

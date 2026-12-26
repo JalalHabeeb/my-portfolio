@@ -1,4 +1,3 @@
-import SectionDivider from "@/components/SectionDivider";
 import About from "@/components/about";
 import Contact from "@/components/contact";
 import Experience from "@/components/experience";
@@ -8,9 +7,8 @@ import Skills from "@/components/skills";
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center px-4">
+    <main className="mx-auto flex max-w-[68rem] flex-col gap-20 px-4 sm:gap-40 sm:px-8">
       <Intro />
-      <SectionDivider />
       <About />
       <Experience />
       <Skills />

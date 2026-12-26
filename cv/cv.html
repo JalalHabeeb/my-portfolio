@@ -17,12 +17,13 @@
   @page { size: A4; margin: 0; }
 
   :root {
-    --ink: #111827;
-    --body: #374151;
-    --muted: #6b7280;
-    --line: #e5e7eb;
-    --accent: #4f46e5;
-    --panel: #f6f7fb;
+    --ink: #1b222d;
+    --body: #3c4654;
+    --muted: #5e6878;
+    --line: #d9dee6;
+    --accent: #1746a2;
+    --neon: #ff5f1f; /* dots only: too light for text */
+    --panel: #edf0f4;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -151,8 +152,7 @@
     width: 1.3mm;
     height: 1.3mm;
     border-radius: 50%;
-    background: var(--accent);
-    opacity: 0.55;
+    background: var(--neon);
   }
 
   .tags {
@@ -166,7 +166,7 @@
     font-size: 7.3pt;
     font-weight: 500;
     color: var(--accent);
-    background: #eef0fd;
+    background: #e6ecf7;
     border-radius: 99px;
     padding: 0.35mm 2mm;
   }
