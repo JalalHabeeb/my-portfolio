@@ -10,7 +10,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "cv": "sh cv/build.sh"
+    "cv": "sh cv/build.sh",
+    "github": "node scripts/update-github.mjs"
   },
   "dependencies": {
     "@react-email/components": "^1.0.12",
