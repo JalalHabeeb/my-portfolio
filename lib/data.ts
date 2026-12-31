@@ -25,6 +25,10 @@ export const links = [
     hash: "#projects",
   },
   {
+    name: "GitHub",
+    hash: "#github",
+  },
+  {
     name: "Contact",
     hash: "#contact",
   },

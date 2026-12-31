@@ -24,8 +24,9 @@ const title = "Jalal Habeeb · Front-end Developer";
 const description =
   "I'm a front-end developer at Appical in Amsterdam, building web apps with React and TypeScript. See my experience, projects and how to reach me.";
 
-// The page is prerendered, so this is the time of the latest deploy.
-const publishedAt = new Date().toISOString();
+// Set at build time (next.config.js): the page re-renders for the GitHub
+// numbers, and that must not change its publish date.
+const publishedAt = process.env.PUBLISHED_AT ?? "";
 
 export const metadata: Metadata = {
   // Absolute base for the generated Open Graph image URL in link previews.
